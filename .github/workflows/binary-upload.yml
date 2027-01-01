@@ -1,0 +1,60 @@
+name: Decode binary assets
+on:
+  push:
+    paths:
+      - ".github/binary-upload/**"
+permissions:
+  contents: write
+concurrency:
+  group: binary-upload
+  cancel-in-progress: false
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 assets and commit
+        run: |
+          python3 - <<'PYEOF'
+          import base64, hashlib, pathlib, sys
+          root = pathlib.Path('.github/binary-upload')
+          manifest = {}
+          mf = root / 'manifest.sha256'
+          if mf.exists():
+              for line in mf.read_text().splitlines():
+                  if line.strip():
+                      h, path = line.split('  ', 1)
+                      manifest[path] = h
+          decoded = []
+          for b64 in sorted(root.rglob('*.b64')):
+              target = pathlib.Path(str(b64.relative_to(root))[:-4])
+              if target.is_absolute() or '..' in target.parts:
+                  sys.exit(f'unsafe path: {target}')
+              data = base64.b64decode(b64.read_text())
+              if target.as_posix() in manifest:
+                  actual = hashlib.sha256(data).hexdigest()
+                  if actual != manifest[target.as_posix()]:
+                      sys.exit(f'hash mismatch: {target}')
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              decoded.append(target.as_posix())
+          print(f'decoded {len(decoded)} files')
+          pathlib.Path('/tmp/decoded.txt').write_text('\n'.join(decoded))
+          PYEOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -s /tmp/decoded.txt ]; then
+            while IFS= read -r f; do git add -- "$f"; done < /tmp/decoded.txt
+          fi
+          COMPLETE=0
+          if [ -f .github/binary-upload/COMPLETE ]; then COMPLETE=1; fi
+          git rm -r -q --ignore-unmatch .github/binary-upload
+          if [ "$COMPLETE" = "1" ]; then
+            git rm -q --ignore-unmatch .github/workflows/binary-upload.yml
+          fi
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Add binary decode workflow"
+            git push
+          fi
