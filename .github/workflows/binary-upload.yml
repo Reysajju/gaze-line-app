@@ -15,8 +15,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Decode base64 assets and commit
         run: |
+          if ls .github/binary-upload/app/src/main/assets/models/*.b64.001 >/dev/null 2>&1 && [ ! -f .github/binary-upload/COMPLETE ]; then
+            echo "waiting for remaining chunks"
+            exit 0
+          fi
           python3 - <<'PYEOF'
-          import base64, hashlib, pathlib, sys
+          import base64, hashlib, pathlib, re, sys
           root = pathlib.Path('.github/binary-upload')
           manifest = {}
           mf = root / 'manifest.sha256'
@@ -25,19 +29,30 @@ jobs:
                   if line.strip():
                       h, path = line.split('  ', 1)
                       manifest[path] = h
+          groups = {}
+          for f in sorted(root.rglob('*')):
+              if not f.is_file():
+                  continue
+              rel = f.relative_to(root).as_posix()
+              m = re.match(r'(.+)\.b64\.(\d{3})$', rel)
+              if m:
+                  groups.setdefault(m.group(1), []).append((int(m.group(2)), f))
+              elif rel.endswith('.b64'):
+                  groups.setdefault(rel[:-4], []).append((0, f))
           decoded = []
-          for b64 in sorted(root.rglob('*.b64')):
-              target = pathlib.Path(str(b64.relative_to(root))[:-4])
+          for target_rel, parts in sorted(groups.items()):
+              target = pathlib.Path(target_rel)
               if target.is_absolute() or '..' in target.parts:
                   sys.exit(f'unsafe path: {target}')
-              data = base64.b64decode(b64.read_text())
-              if target.as_posix() in manifest:
+              text = ''.join(p.read_text() for _, p in sorted(parts))
+              data = base64.b64decode(text)
+              if target_rel in manifest:
                   actual = hashlib.sha256(data).hexdigest()
-                  if actual != manifest[target.as_posix()]:
+                  if actual != manifest[target_rel]:
                       sys.exit(f'hash mismatch: {target}')
               target.parent.mkdir(parents=True, exist_ok=True)
               target.write_bytes(data)
-              decoded.append(target.as_posix())
+              decoded.append(target_rel)
           print(f'decoded {len(decoded)} files')
           pathlib.Path('/tmp/decoded.txt').write_text('\n'.join(decoded))
           PYEOF
@@ -55,6 +70,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
-            git commit -m "Add binary decode workflow"
+            git commit -m "Add binary assets [skip ci]"
             git push
           fi
