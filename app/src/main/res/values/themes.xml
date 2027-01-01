@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GazeLine" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/glow</item>
+        <item name="colorOnPrimary">#0B1220</item>
+        <item name="colorSecondary">@color/amber</item>
+        <item name="colorSurface">@color/surface_dark</item>
+        <item name="android:colorBackground">@color/ink</item>
+        <item name="android:statusBarColor">@color/ink</item>
+        <item name="android:navigationBarColor">@color/ink</item>
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="colorControlNormal">#CBD5E1</item>
+    </style>
+
+    <style name="Theme.GazeLine.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.GazeLine</item>
+    </style>
+
+    <style name="Widget.GazeLine.IconButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">#E2E8F0</item>
+        <item name="android:padding">10dp</item>
+    </style>
+</resources>

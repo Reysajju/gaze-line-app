@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp" android:gravity="center">
+
+    <ImageView android:layout_width="96dp" android:layout_height="96dp"
+        android:src="@mipmap/ic_launcher" android:contentDescription="@null" />
+
+    <TextView android:id="@+id/processing_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:text="@string/processing"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall" android:textColor="#F1F5F9" />
+
+    <TextView android:id="@+id/processing_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:gravity="center" android:maxLines="2" android:ellipsize="middle"
+        android:textColor="#94A3B8" android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/processing_progress" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:max="100" android:progress="0" android:indeterminate="false" />
+
+    <TextView android:id="@+id/processing_detail" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:textColor="#CBD5E1" android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+    <TextView android:id="@+id/processing_eta" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:textColor="#94A3B8" android:textAppearance="?attr/textAppearanceBodySmall" />
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp"
+        android:gravity="center" android:text="@string/export_hint" android:textColor="#64748B"
+        android:textAppearance="?attr/textAppearanceBodySmall" android:visibility="invisible" android:id="@+id/processing_hint" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_cancel_process" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="28dp"
+        android:text="@string/cancel" app:icon="@drawable/ic_cancel" />
+</LinearLayout>

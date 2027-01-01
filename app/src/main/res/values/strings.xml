@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gaze Line</string>
+    <string name="home_subtitle">Add a video to see estimated eye tracking and gaze lines. Everything runs on this device — no internet needed.</string>
+    <string name="add_video">Add video</string>
+    <string name="drop_hint">Tip: share a video from your gallery to Gaze Line, or drag &amp; drop it onto this screen.</string>
+    <string name="recent">Recent</string>
+    <string name="recent_empty">No videos yet.</string>
+    <string name="processing">Processing video…</string>
+    <string name="importing">Importing video…</string>
+    <string name="estimated_gaze">Estimated gaze</string>
+    <string name="toggle_eyes">Eye tracking</string>
+    <string name="toggle_lines">Gaze lines</string>
+    <string name="toggle_boxes">Object boxes</string>
+    <string name="export">Export MP4</string>
+    <string name="new_video">New video</string>
+    <string name="reprocess">Re-process video</string>
+    <string name="delete_recent">Delete from device</string>
+    <string name="cancel">Cancel</string>
+    <string name="open">Open</string>
+    <string name="close">Close</string>
+    <string name="export_done">Video exported</string>
+    <string name="export_hint">The overlay you see now is burned into a new video. The original file is not changed.</string>
+    <string name="person">Person %1$d</string>
+    <string name="choose_color">Choose a line colour</string>
+    <string name="time_left">Time left: %1$s</string>
+    <string name="frames_progress">%1$d%% · %2$,d / %3$,d frames</string>
+    <string name="error_title">Something went wrong</string>
+    <string name="cached_notice">Already processed — loaded saved results.</string>
+    <string name="storage_permission">Storage permission is needed to save the exported video.</string>
+    <string name="skip_previous">Previous frame</string>
+    <string name="skip_next">Next frame</string>
+    <string name="play_pause">Play or pause</string>
+    <string name="more">More options</string>
+    <string name="duration_short">%1$d:%2$02d</string>
+</resources>

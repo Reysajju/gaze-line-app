@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/home_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <ImageView
+        android:layout_width="112dp" android:layout_height="112dp" android:layout_marginTop="32dp"
+        android:src="@mipmap/ic_launcher" android:contentDescription="@string/app_name" />
+
+    <TextView
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="20dp" android:text="@string/app_name"
+        android:textAppearance="?attr/textAppearanceHeadlineMedium" android:textColor="#F1F5F9" />
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:gravity="center"
+        android:text="@string/home_subtitle" android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="#94A3B8" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_add"
+        style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:text="@string/add_video"
+        app:icon="@drawable/ic_add_video" />
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:gravity="center"
+        android:text="@string/drop_hint" android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="#64748B" />
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="32dp" android:text="@string/recent"
+        android:textAppearance="?attr/textAppearanceTitleSmall" android:textColor="#CBD5E1"
+        android:visibility="invisible" android:id="@+id/recent_header" />
+
+    <LinearLayout
+        android:id="@+id/recent_list"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:layout_marginTop="8dp" android:orientation="vertical" />
+</LinearLayout>
